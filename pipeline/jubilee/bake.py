@@ -51,6 +51,7 @@ def ground():
     lost = [n for n in ('level', 'polys', 'paint') if not (BUILD / f'{n}.pkl').exists()]
     if lost:
         sys.exit(f'data/build has no {", ".join(lost)} of HITEC City: run pipeline/bake_ground.py without HYD_AREA first')
+    (BUILD / 'jubilee/mesh_stats.pkl').unlink(missing_ok=True)      # else the tiles are not cut again when git has taken them away
     run('pipeline/bake_ground.py')
 
 
