@@ -15,7 +15,7 @@ Jubilee Hills is not on the map until it is baked: `src/core/areas.json` gets it
 | `fetch` | downloads the raw data that is missing |
 | `ground` | roads, heights, ground, paint |
 | `town` | buildings, streets, map screen, crowds, sounds |
-| `hitec` | HITEC City's tables without its deck ends past the border, and its plants off the new roads |
+| `hitec` | takes HITEC City's two deck ends past the border out of its `decks.json`, and its plants off the new roads |
 | `far` | the distant view for the larger map; without it the game draws no ground |
 | `manifest`, `test` | the lists of files, and the tests that depend on them |
 

@@ -2,6 +2,7 @@
   python pipeline/jubilee/bake.py              all steps
   python pipeline/jubilee/bake.py from far     goes on with a step after a repair
   python pipeline/jubilee/bake.py ground far   only these"""
+import json
 import os
 import shutil
 import subprocess
@@ -61,8 +62,14 @@ def town():
 
 
 def hitec():
-    """HITEC City's tables without its deck ends past the border, and its plants off our roads."""
-    run('pipeline/bake_ground.py', 'tables', area='hitec')
+    """Takes HITEC City's deck ends out of our box, and its plants off our roads. Its other tables stay as they are published."""
+    x0, z0, x1, z1 = json.loads(ENTRY)['box']
+    table = ROOT / 'public/world/decks.json'
+    decks = json.loads(table.read_text(encoding='utf-8'))
+    middle = [d['pts'][len(d['pts']) // 2] for d in decks]
+    keep = [d for d, (x, _, z) in zip(decks, middle) if d['kind'] == 'metro' or not (x0 < x < x1 and z0 < z < z1)]
+    print('  decks taken out:', [d['id'] for d in decks if d not in keep])
+    table.write_text(json.dumps(keep, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
     run('pipeline/scatter_plants.py', '--patch', area='hitec')
 
 
