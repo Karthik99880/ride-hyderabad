@@ -63,9 +63,6 @@ def town():
 def hitec():
     """HITEC City's tables without its deck ends past the border, and its plants off our roads."""
     run('pipeline/bake_ground.py', 'tables', area='hitec')
-    run('node', 'src/landmarks/mindspace/clear.mjs', area='hitec')
-    run('node', 'tools/assets-veg/paving.ts', area='hitec')
-    run('pipeline/scatter_plants.py', area='hitec')
     run('pipeline/scatter_plants.py', '--patch', area='hitec')
 
 
@@ -86,7 +83,7 @@ def manifest():
 
 
 def test():
-    run('node', '--test', *(f'tests/{n}.test.ts' for n in ('ahead', 'bike-edge', 'ground-far', 'landmark-walls', 'veg-models')))
+    run('node', '--test', *(f'tests/{n}.test.ts' for n in ('ahead', 'bike-edge', 'ground-far', 'landmark-walls', 'veg-models', 'veg-weeds')))
 
 
 STEPS = {f.__name__: f for f in (area, fetch, ground, town, hitec, far, manifest, test)}
