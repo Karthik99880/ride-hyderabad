@@ -5,14 +5,21 @@ Sources: OpenStreetMap for every line (ODbL), Copernicus GLO-30 for the bare gro
 In code (`pipeline/jubilee/`): `facts.py` (names, widths, station), `seam.py` (what is taken over from HITEC City), `roads.py` (plan), `level.py` (heights), `local.py` (ground and paint on shared tiles).
 
 ## Bake
-HITEC City's ground must be baked first: the seam reads its `level`, `polys` and `paint` from `data/build`. Then, with `HYD_AREA=jubilee`:
+Jubilee Hills is not on the map until it is baked: `src/core/areas.json` gets its entry from the first step. With HITEC City's ground baked (`level`, `polys` and `paint` in `data/build`), one command does everything:
 
-1. `pipeline/bake_ground.py`
-2. `pipeline/jubilee/buildings.py`, `streets.py`, `maps.py`
-3. `src/people/bake/places.mjs`, `tools/assets-audio/places.py`
-4. `src/ground/bake/ring_fetch.py osm`, `overture`, `heights`, then `far_bake.py`: the box of the map has grown, and the game does not start the ground with the old `ring.bin`
+    data/.venv/bin/python pipeline/jubilee/bake.py
 
-Bake HITEC City's tables again as well: its `decks.json` still holds two stubs of the elevated corridor and the end of the metro east of the border. Then its plants (`pipeline/scatter_plants.py`): 58 of the old ones stand past the border on roads of Jubilee Hills, and `tests/veg-models.test.ts` fails until they are gone.
+| Step | What it does |
+|---|---|
+| `area` | adds Jubilee Hills to `areas.json` |
+| `fetch` | downloads the raw data that is missing |
+| `ground` | roads, heights, ground, paint |
+| `town` | buildings, streets, map screen, crowds, sounds |
+| `hitec` | HITEC City's tables without its deck ends past the border, and its plants off the new roads |
+| `far` | the distant view for the larger map; without it the game draws no ground |
+| `manifest`, `test` | the lists of files, and the tests that depend on them |
+
+`bake.py from far` goes on with a step after a repair, `bake.py ground far` does only those.
 
 ## Border with HITEC City
 The line is x 2230.452, where its roads really end (2230 in `areas.json`). In the test bake of 30 December 2026 all 27 roads joined, moved by up to 0.02 m, without a step in height, and none of HITEC City's heights changed. The ground passes from its heights to ours over 52 m.

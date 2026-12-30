@@ -4,7 +4,7 @@ import { Bike, IDS, DT, clear, world } from './bike-lib.ts'
 import { holdBack, nearEdge } from '../src/bike/edge.ts'
 import { AREAS, areaAt, toEnd } from '../src/core/geo.ts'
 
-const BOUNDS = (([x0, z0, x1, z1]) => ({ x0, z0, x1, z1 }))(AREAS[0].box), FAR = AREAS.find(a => a.id === 'miyapur')!.box, STRIP = AREAS.find(a => a.id === 'kondapur')!.box, EAST = AREAS.find(a => a.id === 'jubilee')!.box
+const BOUNDS = (([x0, z0, x1, z1]) => ({ x0, z0, x1, z1 }))(AREAS[0].box), FAR = AREAS.find(a => a.id === 'miyapur')!.box, STRIP = AREAS.find(a => a.id === 'kondapur')!.box, EAST = (AREAS.find(a => a.id === 'jubilee') ?? AREAS[0]).box
 /** Metres to the end of the map; the borders between two areas are open. */
 const dist = (b: Bike) => toEnd(b.out.x, b.out.z)
 const go = (b: Bike, w: ReturnType<typeof world>, s: number, steer = 0) => { let low = 1e9; for (let n = 0; n < s / DT; n++) { clear(b); b.input.throttle = 1; b.input.sprint = 1; b.input.steer = steer; holdBack(b.input, b.out.x, b.out.z, b.out.vx, b.out.vz, b.out.heading); b.step(DT, w); low = Math.min(low, dist(b)); assert.equal(b.out.mode, 0, 'stays on the wheels') } return low }
